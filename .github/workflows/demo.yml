@@ -1,0 +1,28 @@
+name: demo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  synthetic-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 설치
+        run: pip install -r requirements.txt
+      - name: 테스트 → 합성 데이터 → 분석 → 정답 확인
+        run: bash demo.sh
+      - name: 결과 요약을 실행 화면에 표시
+        if: always()
+        run: |
+          if [ -f synthetic/results/summary.md ]; then cat synthetic/results/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: 결과 파일 내려받기용으로 저장
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-results
+          path: synthetic/results/
