@@ -1,0 +1,29 @@
+name: real-data
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  reproduce-real:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 설치 (파이썬 + R + DESeq2)
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: envs/real.yml
+          cache-environment: true
+      - name: 실제 데이터 묶음 받기 → DNA·발현·DESeq2 → 서버 결과와 대조
+        shell: bash -el {0}
+        env:
+          REQUIRE_DESEQ2: "1"
+        run: bash reproduce_real.sh
+      - name: 재현 결과 저장
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-results
+          path: |
+            repro/repro_bundle/results_repro_dna/
+            repro/repro_bundle/results_repro_expr/
