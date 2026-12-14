@@ -1,5 +1,7 @@
 # hare-asip-local: 겨울 털색 유전자 ASIP는 어디서 와서 언제 일할까
 
+[![demo](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml/badge.svg)](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml)
+
 공개 유전체·전사체로 눈덧신토끼(*Lepus americanus*)의 겨울 털색 유전자 ASIP를 세 층위에서 다시 분석한 코드와 결과입니다.
 
 김희정 · 충남대학교 생명정보융합학과 · 2026
@@ -18,18 +20,27 @@ Jones et al. 2018이 보고한 유입 해석과 일치하는 패턴을 별도 �
 
 ---
 
-## 1분 안에 다른 컴퓨터에서 돌려 보기 (합성 데이터)
+## 돌려 보기 (합성 데이터, 설치 없이도 가능)
 
-실제 데이터는 528 GB라 저장소에 넣지 않았습니다. 대신 **정답을 심어 둔 합성 데이터**를 만들어 전체 분석을 돌리고, 코드가 그 정답을 되찾는지 확인할 수 있습니다.
+실제 데이터는 528 GB라 저장소에 넣지 않았습니다. 대신 **정답을 심어 둔 합성 데이터**를 만들어 전체 분석을 돌리고, 코드가 그 정답을 되찾는지 `tools/check_synthetic.py`가 9개 항목으로 자동 확인합니다.
+
+**방법 1. 아무것도 설치하지 않고 확인 (GitHub Actions)**
+저장소에 파일이 올라갈 때마다 GitHub가 빈 컴퓨터를 새로 켜서 설치 → 테스트 → 합성 데이터 → 분석 → 정답 확인을 돌립니다. 위의 `demo` 배지가 초록색(passing)이면 통과입니다. **Actions** 탭 → 최근 실행을 누르면 실행 기록과 결과 요약을 볼 수 있고, `synthetic-results`에서 결과 파일과 그림을 내려받을 수 있습니다. **Run workflow** 버튼으로 그 자리에서 다시 돌릴 수도 있습니다.
+
+**방법 2. 브라우저에서 직접 실행 (GitHub Codespaces)**
+**Code → Codespaces → Create codespace on main**을 누르면 설치가 끝난 터미널이 브라우저에 열립니다(첫 실행 2–3분). 터미널에서:
+
+```bash
+bash demo.sh
+```
+
+**방법 3. 내 컴퓨터에서 실행**
 
 ```bash
 git clone https://github.com/HeeJeongkim764/hare-asip-local.git
 cd hare-asip-local
 pip install -r requirements.txt                      # numpy, pandas, scipy, matplotlib, pytest
-
-python -m pytest -q                                  # 손계산과 비교하는 단위 테스트 8개 → "8 passed"
-python tools/make_synthetic.py --out synthetic       # 합성 VCF·RNA 만들기 (1초)
-python run_asip.py --config synthetic/config.json    # 전체 분석 (약 30초)
+bash demo.sh                                         # 테스트 8개 → 합성 데이터 → 분석(약 30초) → 정답 확인 9/9
 cat synthetic/results/summary.md                     # 결과 요약
 ```
 
@@ -48,6 +59,7 @@ cat synthetic/results/summary.md                     # 결과 요약
 ## 저장소 구성
 
 ```
+demo.sh                합성 데이터 시연을 한 번에 (테스트 → 생성 → 분석 → 정답 확인)
 run_asip.py            분석 본체: manifest → tree → dna → expression 단계를 config 하나로 실행
 asip/
   vcf.py               all-sites VCF 읽기, 깊이·GQ·QUAL 필터 (실패한 유전자형은 0/0이 아니라 결측)
@@ -61,6 +73,8 @@ configs/               서버에서 실제로 쓴 설정 사본 (v2 = 본 분석
 resources/             유전자군 목록, Jones 2018 표 S1
 synthetic/             합성 데이터 설정 (데이터는 make_synthetic.py가 만듦)
 tests/test_core.py     단위 테스트 8개
+.github/workflows/     GitHub Actions 자동 시연
+.devcontainer/         Codespaces 실행 환경
 envs/                  conda 환경 (분석 / 매핑 / DESeq2)
 report/                최종 보고서와 그림
 docs/index.html        코드 설명 페이지

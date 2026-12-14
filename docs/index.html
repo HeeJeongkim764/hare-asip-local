@@ -68,7 +68,7 @@
   </div>
 </header>
 <nav><div class="wrap">
-  <a href="#map">전체 흐름</a><a href="#demo">1분 시연</a><a href="#run">run_asip.py 구조</a>
+  <a href="#map">전체 흐름</a><a href="#demo">돌려 보기</a><a href="#run">run_asip.py 구조</a>
   <a href="#filter">필터</a><a href="#dxy">dXY</a><a href="#window">창과 배경</a><a href="#abba">D·fd</a>
   <a href="#tree">나무</a><a href="#expr">발현</a><a href="#tools">서버 스크립트</a><a href="#traps">함정</a><a href="#tests">테스트</a>
 </div></nav>
@@ -101,13 +101,15 @@
   </div>
 </div>
 
-<h2 id="demo">2. 다른 컴퓨터에서 1분 안에 돌려 보기</h2>
-<p>실제 데이터는 528 GB라 저장소에 없습니다. 대신 <code>tools/make_synthetic.py</code>가 <b>정답을 심어 둔</b> 합성 데이터를 만들고, 같은 코드로 분석해 그 정답을 되찾는지 확인합니다. 이게 "말한 대로 돌아가는가"를 확인하는 방법입니다.</p>
-<pre><code>pip install -r requirements.txt
-python -m pytest -q                                 <span class="c"># → 8 passed</span>
-python tools/make_synthetic.py --out synthetic      <span class="c"># 합성 VCF(200만 자리) + RNA 15표본</span>
-python run_asip.py --config synthetic/config.json   <span class="c"># 약 30초</span>
-cat synthetic/results/summary.md</code></pre>
+<h2 id="demo">2. 돌려 보기 (설치 없이도 가능)</h2>
+<p>실제 데이터는 528 GB라 저장소에 없습니다. 대신 <code>tools/make_synthetic.py</code>가 <b>정답을 심어 둔</b> 합성 데이터를 만들고, 같은 코드로 분석한 뒤 <code>tools/check_synthetic.py</code>가 정답을 되찾았는지 9개 항목으로 자동 확인합니다. 이게 "말한 대로 돌아가는가"를 확인하는 방법입니다.</p>
+<div class="box soft"><b class="t">방법 1. 설치 없이 확인: GitHub Actions</b>파일이 올라갈 때마다 GitHub가 빈 컴퓨터를 새로 켜서 설치부터 정답 확인까지 돌립니다. <a href="https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml">Actions 실행 기록</a>에서 초록 체크와 결과 요약을 볼 수 있고, <b>Run workflow</b>로 다시 돌릴 수 있습니다.</div>
+<div class="box soft"><b class="t">방법 2. 브라우저에서 실행: GitHub Codespaces</b>저장소의 <b>Code → Codespaces → Create codespace on main</b>을 누르면 설치가 끝난 터미널이 열립니다. <code>bash demo.sh</code> 한 줄이면 됩니다.</div>
+<p><b>방법 3. 내 컴퓨터에서</b></p>
+<pre><code>git clone https://github.com/HeeJeongkim764/hare-asip-local.git
+cd hare-asip-local
+pip install -r requirements.txt
+bash demo.sh                    <span class="c"># 테스트 8 passed → 합성 데이터 → 분석(약 30초) → 정답 확인 9/9 통과</span></code></pre>
 <p>심어 둔 정답은 이렇습니다. 1,000,001–1,210,000 bp 구간에서 갈색형이 잭토끼 계통의 haplotype을 가지고, 그 밖은 정상적인 종 관계입니다. RNA에서는 ASIP가 +2.5, 케라틴 +1.5, 세포 주기 +1.2, 색소 +1.0만큼 변합니다.</p>
 <table>
   <tr><th>구간</th><th class="num">갈색형–잭토끼 dXY</th><th class="num">흰색형–잭토끼 dXY</th><th class="num">fd</th><th>판정</th></tr>
