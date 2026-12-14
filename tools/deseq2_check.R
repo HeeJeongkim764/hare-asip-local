@@ -22,7 +22,9 @@ dds <- dds[rowMeans(counts(dds)) >= 10, ]
 dds <- DESeq(dds, quiet = TRUE)
 r <- results(dds, contrast = c("stage", late, early))
 out <- as.data.frame(r[order(r$pvalue), ])
-write.table(cbind(gene = rownames(out), out), file.path(res_dir, "tables", paste0("deseq2_", nm, ".tsv")),
+# 개체를 뺀 민감도 실행은 파일 이름에 표시해 본 분석 결과를 덮어쓰지 않게 한다
+tag <- if (length(excl)) paste0("_minus_", paste(excl, collapse = "_")) else ""
+write.table(cbind(gene = rownames(out), out), file.path(res_dir, "tables", paste0("deseq2_", nm, tag, ".tsv")),
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat(sprintf("개체 %d마리, 유전자 %d개, 대비 %s vs %s (log2FC = log2(%s/%s))\n",
             length(both), nrow(dds), late, early, late, early))

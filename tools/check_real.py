@@ -86,7 +86,8 @@ for a in cfg["expression"]["analyses"]:
             continue
         x = float(r["mean_log2FC"])
         rank = sum(v <= x for v in vals) / len(vals)
-        line = f"{a['name']} {r['gene_id']}: 평균 log2FC {x:.3f}, 전체 {len(vals):,}개 중 하위 {100 * rank:.2f}%"
+        k = sum(v < x for v in vals) + 1
+        line = f"{a['name']} {r['gene_id']}: 평균 log2FC {x:.3f}, 전체 {len(vals):,}개 중 {k}번째로 낮음 (하위 {100 * k / len(vals):.3f}%)"
         e = exp_rows.get((a["name"], r["gene_id"]))
         if e:
             ok = same(x, float(e["mean_log2FC"])) and same(float(r["p"]), float(e["p"])) and int(e["n_genes"]) == len(vals)
