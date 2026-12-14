@@ -16,6 +16,7 @@ Jones et al. 2018이 쓴 같은 공개 데이터를 별도 파이프라인으로
 
 - **결과 보고서:** [`report/REPORT.md`](report/REPORT.md)
 - **코드가 어떻게 돌아가는지:** https://heejeongkim764.github.io/hare-asip-local/ (원본: [`docs/index.html`](docs/index.html))
+- **바이브 코딩 기록 (AI 제안 · 채택 · 거절 · 직접 수정 · 테스트):** [`docs/AI_사용기록.md`](docs/AI_사용기록.md)
 - **발표 자료:** [`presentation/ASIP_final_talk.pptx`](presentation/ASIP_final_talk.pptx) · [PDF](presentation/ASIP_final_talk.pdf)
 
 ---
@@ -92,6 +93,7 @@ tests/test_core.py     단위 테스트 8개
 envs/                  conda 환경 (분석 / 매핑 / DESeq2)
 report/                최종 보고서와 그림
 docs/index.html        코드 설명 페이지
+docs/AI_사용기록.md    바이브 코딩 기록과 생명과학 학습 기록
 presentation/          최종 발표 슬라이드
 ```
 
