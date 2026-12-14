@@ -105,6 +105,7 @@
 <p>실제 데이터는 528 GB라 저장소에 없습니다. 대신 <code>tools/make_synthetic.py</code>가 <b>정답을 심어 둔</b> 합성 데이터를 만들고, 같은 코드로 분석한 뒤 <code>tools/check_synthetic.py</code>가 정답을 되찾았는지 9개 항목으로 자동 확인합니다. 이게 "말한 대로 돌아가는가"를 확인하는 방법입니다.</p>
 <div class="box soft"><b class="t">방법 1. 설치 없이 확인: GitHub Actions</b>파일이 올라갈 때마다 GitHub가 빈 컴퓨터를 새로 켜서 설치부터 정답 확인까지 돌립니다. <a href="https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml">Actions 실행 기록</a>에서 초록 체크와 결과 요약을 볼 수 있고, <b>Run workflow</b>로 다시 돌릴 수 있습니다.</div>
 <div class="box soft"><b class="t">방법 2. 브라우저에서 실행: GitHub Codespaces</b>저장소의 <b>Code → Codespaces → Create codespace on main</b>을 누르면 설치가 끝난 터미널이 열립니다. <code>bash demo.sh</code> 한 줄이면 됩니다.</div>
+<div class="box soft"><b class="t">실제 데이터로 발표 숫자 재현: <code>bash reproduce_real.sh</code></b>서버의 4번 염색체 VCF(4.5 GB)에서 발표에 쓴 구간과 배경 창 158개만 잘라 만든 실제 데이터 묶음(GitHub Release)을 받아, DNA·발현 분석과 DESeq2를 다시 돌리고 <code>tools/check_real.py</code>가 서버 결과와 값을 하나씩 대조합니다. R과 DESeq2는 <code>envs/real.yml</code>로 설치합니다. 배경 창 선정은 창마다 자기 자리만으로 계산되므로, 창 경계에 맞춰 자르면 전체 VCF와 같은 값이 나옵니다. 염색체 전체 스캔과 염색체 수준 D는 전체 VCF가 필요합니다.</div>
 <p><b>방법 3. 내 컴퓨터에서</b></p>
 <pre><code>git clone https://github.com/HeeJeongkim764/hare-asip-local.git
 cd hare-asip-local

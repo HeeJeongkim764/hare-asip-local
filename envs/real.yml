@@ -1,0 +1,12 @@
+# 실제 데이터 재현 전체(파이썬 분석 + DESeq2): conda env create -f envs/real.yml && conda activate asip-real
+name: asip-real
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - pytest
+  - r-base
+  - bioconductor-deseq2

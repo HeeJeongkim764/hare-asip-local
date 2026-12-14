@@ -1,6 +1,6 @@
 # hare-asip-local: 겨울 털색 유전자 ASIP는 어디서 와서 언제 일할까
 
-[![demo](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml/badge.svg)](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml)
+[![demo](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml/badge.svg)](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/demo.yml) [![real-data](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/real.yml/badge.svg)](https://github.com/HeeJeongkim764/hare-asip-local/actions/workflows/real.yml)
 
 공개 유전체·전사체로 눈덧신토끼(*Lepus americanus*)의 겨울 털색 유전자 ASIP를 세 층위에서 다시 분석한 코드와 결과입니다.
 
@@ -12,7 +12,7 @@
 | RNA | ASIP는 털갈이 중 언제 발현되나? | 눈덧신토끼 봄 5마리, 고산토끼 가을 4마리 RSEM | 눈덧신토끼에서 털갈이 초기 고발현 검출 (DESeq2 보정 p = 0.0009), 고산토끼는 같은 방향 (보정 p = 0.06) |
 | 경로 | ASIP만의 일인가? | 같은 분석을 ATRN, KITLG에 적용 | 선택한 두 대조 유전자에서는 같은 패턴을 관찰하지 못함 |
 
-Jones et al. 2018이 보고한 유입 해석과 일치하는 패턴을 별도 파이프라인으로 재현한 연구입니다. 새 원인 변이를 찾은 것은 아니며, 관심 구간의 호출 비율이 31%로 낮아 참조 편향 가능성이 한계로 남습니다.
+Jones et al. 2018이 쓴 같은 공개 데이터를 별도 파이프라인으로 재분석해, 유입 해석과 일치하는 패턴을 확인한 연구입니다(독립 표본 재현은 아님). 새 원인 변이를 찾은 것은 아니며, 관심 구간의 호출 비율이 31%로 낮아 참조 편향 가능성이 한계로 남습니다.
 
 - **결과 보고서:** [`report/REPORT.md`](report/REPORT.md)
 - **코드가 어떻게 돌아가는지:** https://heejeongkim764.github.io/hare-asip-local/ (원본: [`docs/index.html`](docs/index.html))
@@ -56,10 +56,24 @@ cat synthetic/results/summary.md                     # 결과 요약
 
 ---
 
+## 실제 데이터로 발표 숫자 재현하기
+
+```bash
+conda env create -f envs/real.yml && conda activate asip-real   # 파이썬 + R + DESeq2 (DESeq2가 필요 없으면 pip install -r requirements.txt)
+bash reproduce_real.sh        # 실제 데이터 묶음(GitHub Release) 받기 → DNA·발현 분석 → DESeq2 → 서버 결과와 자동 대조
+```
+
+- **무엇을 받나:** 서버의 4번 염색체 all-sites VCF(4.5 GB)에서 발표에 쓴 구간(ASIP 주변)과 배경 창 158개만 잘라 계산에 쓰는 칸(QUAL·GT·DP·GQ)만 남긴 실제 VCF, 발현 분석에 쓰는 표본별 RSEM 값(gene_id·expected_count·TPM), 설정 파일, 서버 결과(정답). 묶음은 서버에서 `tools/make_repro_bundle.py`로 만들었습니다.
+- **무엇이 재현되나:** 구간별 dXY·fd·호출 비율·정보 위치, 구간 계통수, 배경 창 비교(거리 비율 0.18, 158개 중 최저), ASIP 발현 변화와 순위, DESeq2 결과(log2FC, 보정 p, 순위). `tools/check_real.py`가 서버 결과와 값을 하나씩 대조합니다. 배경 창 선정은 창마다 자기 자리만으로 계산되므로, 창 경계에 맞춰 자르면 전체 VCF와 같은 값이 나옵니다.
+- **재현되지 않는 것:** 염색체 전체 fd 스캔과 염색체 수준 D는 전체 VCF(4.5 GB)가 있어야 같습니다. FASTQ 528 GB 내려받기·매핑·변이 호출은 학과 서버에서 며칠 걸리는 단계라 스크립트(`tools/download_all.sh`, `tools/map_and_call.sh`)와 아래 "실제 데이터 전체 흐름"으로 남겼습니다.
+- R이나 DESeq2가 없으면 DESeq2 단계만 건너뛰고 나머지는 그대로 대조합니다. DESeq2 버전이 다르면 끝자리가 조금 다를 수 있어 log2FC ±0.01, 보정 p ±5% 안이면 일치로 봅니다(서버: DESeq2 1.50.2).
+- `real-data` 배지는 GitHub가 새 컴퓨터에서 R과 DESeq2까지 설치해 이 재현을 돌린 결과입니다.
+
 ## 저장소 구성
 
 ```
 demo.sh                합성 데이터 시연을 한 번에 (테스트 → 생성 → 분석 → 정답 확인)
+reproduce_real.sh      실제 데이터 묶음으로 발표 숫자 재현 + 서버 결과와 대조
 run_asip.py            분석 본체: manifest → tree → dna → expression 단계를 config 하나로 실행
 asip/
   vcf.py               all-sites VCF 읽기, 깊이·GQ·QUAL 필터 (실패한 유전자형은 0/0이 아니라 결측)
@@ -73,7 +87,7 @@ configs/               서버에서 실제로 쓴 설정 사본 (v2 = 본 분석
 resources/             유전자군 목록, Jones 2018 표 S1
 synthetic/             합성 데이터 설정 (데이터는 make_synthetic.py가 만듦)
 tests/test_core.py     단위 테스트 8개
-.github/workflows/     GitHub Actions 자동 시연
+.github/workflows/     GitHub Actions: demo(합성), real-data(실제 데이터 재현)
 .devcontainer/         Codespaces 실행 환경
 envs/                  conda 환경 (분석 / 매핑 / DESeq2)
 report/                최종 보고서와 그림
