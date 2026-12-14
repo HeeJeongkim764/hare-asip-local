@@ -1,0 +1,13 @@
+sample_id	individual_id	species	population	location	winter_colour	phenotype_evidence	collection_season	biosample	bioproject	run_accession	library_strategy	sequencing_depth	reference_build	dna_rna_link	source	inclusion	exclusion_reason
+SSH_W1	ind_W1	Lepus americanus	synthetic_pop	NA	white	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_W1	SYNTH	SYN_RUN_W1a	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_W2	ind_W2	Lepus americanus	synthetic_pop	NA	white	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_W2	SYNTH	SYN_RUN_W2a	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_W3	ind_W3	Lepus americanus	synthetic_pop	NA	white	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_W3	SYNTH	SYN_RUN_W3a	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_W1	ind_W1	Lepus americanus	synthetic_pop	NA	white	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_W1	SYNTH	SYN_RUN_W1b	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_B1	ind_B1	Lepus americanus	synthetic_pop	NA	brown	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_B1	SYNTH	SYN_RUN_B1	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_B2	ind_B2	Lepus americanus	synthetic_pop	NA	brown	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_B2	SYNTH	SYN_RUN_B2	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_B3	ind_B3	Lepus americanus	synthetic_pop	NA	brown	합성: 겨울 사진 기록 가정	winter	SYN_BS_ind_B3	SYNTH	SYN_RUN_B3	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+BTJ1	ind_J1	Lepus californicus	synthetic_pop	NA	non-white	종 특성(겨울 털색 변화 없음)	winter	SYN_BS_ind_J1	SYNTH	SYN_RUN_J1	WGS	15	synthetic_ref_v1	none	make_synthetic.py	yes	
+BTJ2	ind_J2	Lepus californicus	synthetic_pop	NA	non-white	종 특성(겨울 털색 변화 없음)	winter	SYN_BS_ind_J2	SYNTH	SYN_RUN_J2	WGS	8	synthetic_ref_v1	none	make_synthetic.py	yes	
+OCU1	ind_O1	Oryctolagus cuniculus	synthetic_pop	NA	non-white	외군	winter	SYN_BS_ind_O1	SYNTH	SYN_RUN_O1	WGS	12	synthetic_ref_v1	none	make_synthetic.py	yes	
+SSH_X	ind_X	Lepus americanus	synthetic_pop	NA	unknown		winter	SYN_BS_ind_X	SYNTH	SYN_RUN_X	WGS	15	synthetic_ref_v1	none	make_synthetic.py	no	겨울 털색 기록 없음
+SSH_E	ind_E	Lepus americanus	synthetic_pop	NA	white	합성	winter	SYN_BS_ind_E	SYNTH	SYN_RUN_E	WXS	15	synthetic_ref_v1	none	make_synthetic.py	no	exome: 비코딩 조절 영역 분석 불가

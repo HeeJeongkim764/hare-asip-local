@@ -1,0 +1,5 @@
+# BED: 0-based half-open
+chr4_synth	880000	980000	flank_left
+chr4_synth	1060000	1100000	ASIP_candidate_regulatory
+chr4_synth	1140000	1146000	ASIP_coding
+chr4_synth	1250000	1350000	flank_right

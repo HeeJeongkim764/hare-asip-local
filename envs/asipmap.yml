@@ -1,0 +1,10 @@
+# 매핑·변이 호출용 (서버에서 쓴 버전): conda env create -f envs/asipmap.yml
+name: asipmap
+channels: [conda-forge, bioconda]
+dependencies:
+  - bwa-mem2=2.3
+  - samtools=1.25
+  - bcftools=1.25
+  - htslib
+  - aria2
+  - python=3.11

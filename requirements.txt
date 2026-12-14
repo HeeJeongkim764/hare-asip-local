@@ -1,0 +1,7 @@
+# 분석 코드(run_asip.py, asip/, tools/*.py)와 합성 데이터 시연에 필요한 파이썬 패키지
+# 확인한 버전: Python 3.11–3.13, numpy 2.5, pandas 3.0, scipy 1.18, matplotlib 3.11
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+pytest>=7

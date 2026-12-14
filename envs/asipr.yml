@@ -1,0 +1,6 @@
+# DESeq2 확인용 (서버에서 쓴 DESeq2 1.50.2): conda env create -f envs/asipr.yml
+name: asipr
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base
+  - bioconductor-deseq2

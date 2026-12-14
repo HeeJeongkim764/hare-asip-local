@@ -1,0 +1,96 @@
+{
+  "_comment": "~/asip_data/config_dna.json — 상대경로는 이 파일(~/asip_data) 기준. 실행: python run_asip.py --config ~/asip_data/config_dna.json --steps manifest,dna",
+  "synthetic": false,
+  "reference_build": "lep.i01 (OryCun2.0 coordinates)",
+  "outdir": "results_dna_v2",
+  "manifest": "metadata/sample_manifest.tsv",
+  "populations": {
+    "SSH_white": {
+      "species": "Lepus americanus",
+      "winter_colour": "white"
+    },
+    "SSH_brown": {
+      "species": "Lepus americanus",
+      "winter_colour": "brown"
+    },
+    "BTJ": {
+      "species": "Lepus californicus"
+    },
+    "OUT": {
+      "species": "Oryctolagus cuniculus"
+    }
+  },
+  "core_groups": [
+    "SSH_white",
+    "SSH_brown",
+    "BTJ"
+  ],
+  "min_individuals": 2,
+  "dna": {
+    "vcf": "vcf/chr04_allsites_out.vcf.gz",
+    "chrom": "chr04",
+    "start": 1,
+    "end": null,
+    "filters": {
+      "min_dp": 5,
+      "max_dp": "auto",
+      "max_dp_factor": 2.0,
+      "min_gq": 20,
+      "min_qual": 30,
+      "require_gq": false,
+      "dp_median": "metadata/dp_medians.tsv"
+    },
+    "min_alleles_per_pop": 2,
+    "pairs": [
+      [
+        "SSH_brown",
+        "BTJ"
+      ],
+      [
+        "SSH_white",
+        "BTJ"
+      ],
+      [
+        "SSH_white",
+        "SSH_brown"
+      ]
+    ],
+    "abba": {
+      "P1": "SSH_white",
+      "P2": "SSH_brown",
+      "P3": "BTJ",
+      "O": "OUT"
+    },
+    "outgroup_pop": "OUT",
+    "step": 10000,
+    "window": 20000,
+    "alt_windows": [
+      10000,
+      50000
+    ],
+    "regions_bed": "regions/asip_regions.bed",
+    "focal_region": "ASIP_5prime_candidate_20kb",
+    "min_callable_fraction_focal": 0.5,
+    "background": {
+      "numerator": [
+        "SSH_brown",
+        "BTJ"
+      ],
+      "denominator": [
+        "SSH_white",
+        "BTJ"
+      ],
+      "exclude_buffer": 500000,
+      "callable_tolerance": 0.1,
+      "n_max": 500,
+      "seed": 20261204
+    },
+    "jackknife_block": 1000000,
+    "min_abba_sites": 20,
+    "min_informative_sites_tree": 20,
+    "nj_bootstrap": 200,
+    "bootstrap_block": 1000,
+    "seed": 20261204,
+    "iqtree": "iqtree2"
+  }
+}

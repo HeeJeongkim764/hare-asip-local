@@ -1,0 +1,156 @@
+{
+  "synthetic": true,
+  "reference_build": "synthetic_ref_v1",
+  "outdir": "results",
+  "manifest": "metadata/sample_manifest.tsv",
+  "populations": {
+    "SSH_white": {
+      "species": "Lepus americanus",
+      "winter_colour": "white"
+    },
+    "SSH_brown": {
+      "species": "Lepus americanus",
+      "winter_colour": "brown"
+    },
+    "BTJ": {
+      "species": "Lepus californicus"
+    },
+    "OUT": {
+      "species": "Oryctolagus cuniculus"
+    }
+  },
+  "core_groups": [
+    "SSH_white",
+    "SSH_brown",
+    "BTJ"
+  ],
+  "min_individuals": 2,
+  "species_tree": {
+    "newick": "metadata/species_tree.nwk",
+    "keep_taxa": [
+      "SSH",
+      "BTJ",
+      "MTH",
+      "IBH",
+      "OCU"
+    ],
+    "outgroup": "OCU",
+    "phenotypes": "metadata/species_phenotype.tsv",
+    "source_note": "합성 나무(형식 검증용). 실제 분석에서는 Dryad bzkh18967 ASTRAL 나무를 그대로 사용"
+  },
+  "dna": {
+    "vcf": "data/synthetic_allsites.vcf.gz",
+    "chrom": "chr4_synth",
+    "start": 1,
+    "end": null,
+    "filters": {
+      "min_dp": 5,
+      "max_dp": "auto",
+      "max_dp_factor": 2.0,
+      "min_gq": 20,
+      "min_qual": 30
+    },
+    "min_alleles_per_pop": 2,
+    "pairs": [
+      [
+        "SSH_brown",
+        "BTJ"
+      ],
+      [
+        "SSH_white",
+        "BTJ"
+      ],
+      [
+        "SSH_white",
+        "SSH_brown"
+      ]
+    ],
+    "abba": {
+      "P1": "SSH_white",
+      "P2": "SSH_brown",
+      "P3": "BTJ",
+      "O": "OUT"
+    },
+    "outgroup_pop": "OUT",
+    "step": 10000,
+    "window": 20000,
+    "alt_windows": [
+      10000,
+      50000
+    ],
+    "regions_bed": "regions/asip_regions.bed",
+    "focal_region": "ASIP_candidate_regulatory",
+    "min_callable_fraction_focal": 0.5,
+    "background": {
+      "numerator": [
+        "SSH_brown",
+        "BTJ"
+      ],
+      "denominator": [
+        "SSH_white",
+        "BTJ"
+      ],
+      "exclude_buffer": 300000,
+      "callable_tolerance": 0.1,
+      "n_max": 500,
+      "seed": 20261204
+    },
+    "jackknife_block": 100000,
+    "min_abba_sites": 20,
+    "min_informative_sites_tree": 20,
+    "nj_bootstrap": 200,
+    "bootstrap_block": 1000,
+    "seed": 20261204,
+    "iqtree": "iqtree2"
+  },
+  "expression": {
+    "gene_sets": "../resources/gene_sets.json",
+    "analyses": [
+      {
+        "name": "synthetic_main",
+        "label": "합성 5개체",
+        "sample_sheet": "rna/sample_sheet.tsv",
+        "rsem_tar": "rna/rsem_synthetic.tar",
+        "annotation": "rna/annotation.tsv",
+        "contrast": [
+          "early",
+          "late"
+        ],
+        "stage_order": [
+          "early",
+          "mid",
+          "late"
+        ],
+        "focal_genes": [
+          "ASIP"
+        ],
+        "min_mean_count": 10,
+        "n_perm": 10000
+      },
+      {
+        "name": "synthetic_drop_hare3",
+        "label": "민감도: hare3 제외",
+        "sample_sheet": "rna/sample_sheet.tsv",
+        "rsem_tar": "rna/rsem_synthetic.tar",
+        "annotation": "rna/annotation.tsv",
+        "contrast": [
+          "early",
+          "late"
+        ],
+        "stage_order": [
+          "early",
+          "mid",
+          "late"
+        ],
+        "exclude_individuals": [
+          "hare3"
+        ],
+        "focal_genes": [
+          "ASIP"
+        ],
+        "min_mean_count": 10,
+        "n_perm": 10000
+      }
+    ]
+  }
+}
